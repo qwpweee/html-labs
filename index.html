@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器中打开 C++、STL、STM32、FFmpeg 和图形渲染的五个实验与图解。">
+  <title>编程实验室 · HTML Labs</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #18252b;
+      background: #f4f7f6;
+      font-synthesis: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid #007360;
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(100% - 3rem, 57rem);
+      margin-inline: auto;
+    }
+
+    .hero {
+      background: #101f26;
+      color: #f3fbf8;
+    }
+
+    .hero .shell {
+      padding-block: 1.4rem clamp(2.3rem, 5vw, 4rem);
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid #3b5259;
+      padding-bottom: .9rem;
+      font-size: .9rem;
+    }
+
+    .wordmark {
+      color: #a6ecda;
+      font: 600 .9rem ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .1em;
+    }
+
+    .masthead a { text-underline-offset: .24em; }
+    .masthead a:focus-visible { outline-color: #a6ecda; }
+
+    h1 {
+      margin-top: clamp(1.9rem, 5vw, 3.4rem);
+      font-size: clamp(2.35rem, 7vw, 4.35rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+
+    .hero p {
+      max-width: 38rem;
+      margin-top: .9rem;
+      color: #c2d6d6;
+      font-size: 1.05rem;
+    }
+
+    main { padding-block: 2.1rem 3.5rem; }
+
+    h2 {
+      margin-bottom: .75rem;
+      color: #36545b;
+      font-size: .95rem;
+    }
+
+    .labs {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-block-start: 1px solid #c5d3d1;
+    }
+
+    .lab {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .2rem 1.5rem;
+      align-items: center;
+      padding: 1rem .8rem;
+      border-block-end: 1px solid #c5d3d1;
+      text-decoration: none;
+    }
+
+    .lab:hover, .lab:focus-visible { background: #e6f0ed; }
+
+    .lab-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    .lab:hover .lab-title, .lab:focus-visible .lab-title {
+      text-decoration: underline;
+      text-underline-offset: .18em;
+    }
+
+    .lab-summary {
+      grid-column: 1;
+      color: #42585c;
+    }
+
+    .lab-category {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      color: #24574d;
+      border: 1px solid #b1cac3;
+      border-radius: .3rem;
+      padding: .12rem .5rem;
+      font-size: .875rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 34rem) {
+      .shell { width: min(100% - 2rem, 57rem); }
+      .lab { padding-inline: .35rem; }
+      .lab-category { grid-row: 1; }
+      .lab-summary { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="masthead">
+        <span class="wordmark" lang="en">HTML LABS</span>
+        <a href="https://github.com/qwpweee/html-labs#readme">仓库介绍</a>
+      </div>
+      <h1>编程实验室</h1>
+      <p>五个可直接在浏览器中打开的实验与图解。</p>
+    </div>
+  </header>
+  <main class="shell">
+    <h2>选择实验</h2>
+    <ul class="labs" role="list">
+      <li>
+        <a class="lab" href="cpp-ds-visual%201.html">
+          <span class="lab-title">C++ 数据结构图解</span>
+          <span class="lab-summary">观察链表、队列、二叉树和哈希表如何随操作变化。</span>
+          <span class="lab-category">数据结构</span>
+        </a>
+      </li>
+      <li>
+        <a class="lab" href="stl-guide%202.html">
+          <span class="lab-title">STL 动画手册</span>
+          <span class="lab-summary">用动画理解 C++ 容器、迭代器和常用算法。</span>
+          <span class="lab-category">标准库</span>
+        </a>
+      </li>
+      <li>
+        <a class="lab" href="bluepill-lab.html">
+          <span class="lab-title">Blue Pill Lab</span>
+          <span class="lab-summary">模拟 STM32F103 的 GPIO 与串口，观察信号变化。</span>
+          <span class="lab-category">嵌入式</span>
+        </a>
+      </li>
+      <li>
+        <a class="lab" href="ffmpeg-lab.html">
+          <span class="lab-title">FFmpeg 实验室</span>
+          <span class="lab-summary">体验解码、YUV 渲染、音视频同步与转封装等实验。</span>
+          <span class="lab-category">音视频</span>
+        </a>
+      </li>
+      <li>
+        <a class="lab" href="scene-flow.html">
+          <span class="lab-title">三 API 场景渲染流程</span>
+          <span class="lab-summary">对照 OpenGL、Vulkan 和 Direct3D 12 如何渲染同一个场景。</span>
+          <span class="lab-category">图形学</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
